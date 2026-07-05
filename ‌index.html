@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upward Engine — We Automate. You Grow.</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-dim: rgba(201,168,76,0.15);
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --text: #ffffff;
+    --text-muted: #888888;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #000 !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: #000 !important; }
+
+  .hamburger { display: none; cursor: pointer; color: var(--text); font-size: 1.4rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 860px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge i { font-size: 0.75rem; }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #000;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+
+  .section-label {
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .about-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .about-role { color: var(--gold); font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+  .about-bio { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; }
+
+  /* SERVICES */
+  #services { max-width: 1200px; margin: 0 auto; padding: 6rem 5%; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--gold-dim);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .service-desc { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+
+  /* HOW IT WORKS */
+  #how { background: var(--bg2); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--gold));
+    opacity: 0.3;
+  }
+
+  .step {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 0 auto 1.2rem;
+  }
+
+  .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step-desc { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+
+  /* STATS */
+  #stats { text-align: center; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .stat-num { font-size: 2.4rem; font-weight: 800; color: var(--gold); letter-spacing: -1px; }
+  .stat-label { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.4rem; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--bg2); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .testimonial-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testimonial-text { color: var(--text-muted); font-size: 0.92rem; line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+
+  .testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+
+  .testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .testimonial-name { font-size: 0.9rem; font-weight: 700; }
+  .testimonial-role { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* PRICING */
+  #pricing { text-align: center; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .pricing-card:hover { transform: translateY(-4px); }
+
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: var(--bg3);
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .pricing-tier { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .pricing-price { font-size: 2.4rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.3rem; }
+  .pricing-period { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .pricing-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  .pricing-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .pricing-features li i { color: var(--gold); font-size: 0.85rem; flex-shrink: 0; }
+
+  /* CONTACT */
+  #contact { background: var(--bg2); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--gold-dim);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+  .contact-value { font-size: 0.95rem; font-weight: 600; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+
+  .form-input, .form-textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5%;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto 2rem;
+  }
+
+  .footer-brand p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.8; margin-top: 0.8rem; max-width: 300px; }
+
+  .footer-col h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; color: var(--text); }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p { color: var(--text-muted); font-size: 0.82rem; }
+
+  .footer-socials { display: flex; gap: 1rem; }
+  .footer-socials a {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg2); padding: 1.5rem 5%; border-bottom: 1px solid var(--border); gap: 1.2rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: block; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .steps-grid::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Upward<span>Engine</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Demo</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> AI-Powered Business Automation</div>
+    <h1>We <span class="gold">Automate.</span><br>You Grow.</h1>
+    <p class="hero-sub">Upward Engine builds intelligent automation systems that generate leads, engage customers, and create content — all on autopilot so you can focus on what matters.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><i class="fas fa-rocket"></i> Get a Free Demo</a>
+      <a href="#services" class="btn-outline"><i class="fas fa-play"></i> See What We Do</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Built to Help Businesses Run Smarter</h2>
+      <p class="section-sub">Upward Engine was founded with one belief: most businesses are leaving massive growth on the table because of manual, repetitive work. We change that with AI automation that works 24/7.</p>
+      <br>
+      <p class="section-sub">From generating leads to closing conversations to creating ad content — we build the systems, you collect the results.</p>
+    </div>
+    <div class="fade-up">
+      <div class="about-card">
+        <div class="about-avatar">Y</div>
+        <div class="about-name">Youssef</div>
+        <div class="about-role">Founder & AI Automation Engineer</div>
+        <p class="about-bio">Youssef specializes in building AI-powered automation systems for businesses across Egypt and the Gulf. With deep expertise in n8n, OpenAI, and WhatsApp automation, he has helped businesses save hundreds of hours and generate thousands of qualified leads — all through intelligent workflows that run without human intervention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="max-width:1200px; margin:0 auto;">
+  <div class="section-header fade-up" style="text-align:center;">
+    <div class="section-label">What We Build</div>
+    <h2 class="section-title">AI Systems That Drive Real Results</h2>
+    <p class="section-sub" style="margin:0 auto;">Every solution is custom-built for your business — no templates, no fluff.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div class="service-title">AI Lead Generation System</div>
+      <p class="service-desc">Automated Google Maps scraping that finds your ideal prospects and sends them personalized WhatsApp outreach messages — completely hands-free.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fab fa-whatsapp"></i></div>
+      <div class="service-title">WhatsApp AI Chatbots</div>
+      <p class="service-desc">24/7 intelligent chatbots that answer questions, qualify leads, book appointments, and close sales — without a single human touch.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-film"></i></div>
+      <div class="service-title">AI Ad Creative Generation</div>
+      <p class="service-desc">Full ad packages including image prompts, video prompts, ad copy, and editing guides — delivered in minutes, ready to publish.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+      <div class="service-title">Social Media Content Automation</div>
+      <p class="service-desc">AI generates a full month of Instagram and TikTok captions, hooks, and hashtags every month — automatically, tailored to your brand.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-star"></i></div>
+      <div class="service-title">Reputation Management</div>
+      <p class="service-desc">Automated AI responses to Google and Facebook reviews — professional, personalized, and posted within minutes of receiving them.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-cogs"></i></div>
+      <div class="service-title">Custom AI Automation</div>
+      <p class="service-desc">Have a unique workflow you want automated? We design and build fully custom AI systems tailored to your exact business needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header fade-up" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">Simple. Fast. Done.</h2>
+    <p class="section-sub" style="margin:0 auto;">From first conversation to live automation in days — not months.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <div class="step-title">Consult</div>
+      <p class="step-desc">We analyze your business, understand your goals, and identify the highest-impact automation opportunities.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">02</div>
+      <div class="step-title">Build</div>
+      <p class="step-desc">We design and develop your custom AI automation system — tested, refined, and ready to deploy.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">03</div>
+      <div class="step-title">Automate</div>
+      <p class="step-desc">Your system goes live. Leads flow in, messages go out, content gets created — all while you focus on growing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" style="text-align:center;">
+  <div class="fade-up">
+    <div class="section-label">Why It Works</div>
+    <h2 class="section-title">Results Businesses Actually See</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card fade-up">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Hours saved per client per month</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Automated outreach — zero manual work</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-num">3x</div>
+      <div class="stat-label">More leads reached per campaign</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Your business running around the clock</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header fade-up" style="text-align:center;">
+    <div class="section-label">Client Feedback</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-sub" style="margin:0 auto;">Real results from real businesses who chose to automate with Upward Engine.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The lead generation system Youssef built for us changed everything. We went from manually searching for clients to having a list of 100 qualified leads every week — automatically."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AM</div>
+        <div>
+          <div class="testimonial-name">Ahmed M.</div>
+          <div class="testimonial-role">Marketing Agency Owner, Cairo</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Our WhatsApp chatbot now handles 80% of customer inquiries without us lifting a finger. The ROI in the first month alone paid for the entire system."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SH</div>
+        <div>
+          <div class="testimonial-name">Sara H.</div>
+          <div class="testimonial-role">Clinic Manager, Alexandria</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The ad creative system produces better briefs than our old agency. We get image prompts, video scripts, and ad copy for any product in under a minute."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">KR</div>
+        <div>
+          <div class="testimonial-name">Karim R.</div>
+          <div class="testimonial-role">E-commerce Brand, Egypt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="text-align:center;">
+  <div class="section-header fade-up">
+    <div class="section-label">Investment</div>
+    <h2 class="section-title">Transparent Pricing</h2>
+    <p class="section-sub" style="margin:0 auto;">One-time setup. No hidden fees. You own the system.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-price">3,000 EGP</div>
+      <div class="pricing-period">one-time setup</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li><i class="fas fa-check"></i> 1 automation system</li>
+        <li><i class="fas fa-check"></i> Lead gen OR chatbot</li>
+        <li><i class="fas fa-check"></i> Google Sheets integration</li>
+        <li><i class="fas fa-check"></i> 2 weeks support</li>
+        <li><i class="fas fa-check"></i> Basic training</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%; justify-content:center;">Get Started</a>
+    </div>
+    <div class="pricing-card featured fade-up">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-tier">Growth</div>
+      <div class="pricing-price">7,500 EGP</div>
+      <div class="pricing-period">one-time setup + 1,500 EGP/mo</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li><i class="fas fa-check"></i> 3 automation systems</li>
+        <li><i class="fas fa-check"></i> Lead gen + chatbot + creatives</li>
+        <li><i class="fas fa-check"></i> WhatsApp API integration</li>
+        <li><i class="fas fa-check"></i> Monthly management</li>
+        <li><i class="fas fa-check"></i> Priority support</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%; justify-content:center;">Get Started</a>
+    </div>
+    <div class="pricing-card fade-up">
+      <div class="pricing-tier">Enterprise</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-period">tailored to your business</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li><i class="fas fa-check"></i> Full automation suite</li>
+        <li><i class="fas fa-check"></i> Unlimited systems</li>
+        <li><i class="fas fa-check"></i> Custom AI workflows</li>
+        <li><i class="fas fa-check"></i> Dedicated support</li>
+        <li><i class="fas fa-check"></i> Ongoing optimization</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%; justify-content:center;">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Build Something Together</h2>
+      <p class="section-sub" style="margin-bottom:2rem;">Tell us about your business and we'll show you exactly how automation can transform it — for free.</p>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">osy.fesso1@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+201207234334</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Egypt — Serving Global Clients</div>
+        </div>
+      </div>
+      <br>
+      <a href="https://wa.me/201207234334?text=Hi%20Youssef%2C%20I%27m%20interested%20in%20Upward%20Engine%20services" class="btn-primary" target="_blank">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+    </div>
+    <div class="fade-up">
+      <div class="about-card">
+        <div class="contact-form">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="e.g. Ahmed Mohamed">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="you@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">What do you need help with?</label>
+            <textarea class="form-textarea" placeholder="Tell us about your business and what you'd like to automate..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center;" onclick="handleSubmit()">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Upward<span>Engine</span></a>
+      <p>We build AI automation systems that generate leads, engage customers, and create content — so your business grows on autopilot.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Lead Generation</a></li>
+        <li><a href="#services">WhatsApp Chatbots</a></li>
+        <li><a href="#services">Ad Creative AI</a></li>
+        <li><a href="#services">Content Automation</a></li>
+        <li><a href="#services">Custom Workflows</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Upward Engine. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="mailto:osy.fesso1@gmail.com"><i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/201207234334" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/201207234334?text=Hi%20Youssef%2C%20I%27m%20interested%20in%20Upward%20Engine%20services" class="wa-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// PARTICLE CANVAS
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createParticles() {
+  particles = [];
+  const count = Math.floor((canvas.width * canvas.height) / 15000);
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      dx: (Math.random() - 0.5) * 0.3,
+      dy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.5 + 0.1
+    });
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${p.alpha})`;
+    ctx.fill();
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(201,168,76,${0.08 * (1 - dist / 100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+resize();
+createParticles();
+draw();
+window.addEventListener('resize', () => { resize(); createParticles(); });
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// NAV CLOSE ON LINK CLICK
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// FORM SUBMIT
+function handleSubmit() {
+  const inputs = document.querySelectorAll('.form-input, .form-textarea');
+  const name = inputs[0].value.trim();
+  const email = inputs[1].value.trim();
+  const msg = inputs[2].value.trim();
+  if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
+  const waMsg = encodeURIComponent(`Hi Youssef! My name is ${name} (${email}).\n\n${msg}`);
+  window.open(`https://wa.me/201207234334?text=${waMsg}`, '_blank');
+}
+</script>
+</body>
+</html>
